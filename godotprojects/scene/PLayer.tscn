@@ -1,0 +1,230 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://godotprojects/scene/PLayer.gd" type="Script" id=1]
+[ext_resource path="res://godotprojects/scene/Tablet.tscn" type="PackedScene" id=2]
+[ext_resource path="res://textures/Hotbar_pentagon.png" type="Texture" id=3]
+[ext_resource path="res://textures/box_hotbar.png" type="Texture" id=4]
+[ext_resource path="res://textures/Slingshot_hotbaR.png" type="Texture" id=5]
+
+[sub_resource type="CapsuleShape" id=1]
+
+[node name="PLayer" type="KinematicBody"]
+script = ExtResource( 1 )
+mouse_sensitivity = 0.15
+
+[node name="CollisionShape" type="CollisionShape" parent="."]
+transform = Transform( 0.5, 0, 0, 0, -2.18557e-08, -0.9, 0, 0.5, -3.93403e-08, 0, 0.8, 0 )
+shape = SubResource( 1 )
+
+[node name="CameraHolder" type="Spatial" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0 )
+
+[node name="Camera" type="Camera" parent="CameraHolder"]
+
+[node name="MainHandHolder" type="Position3D" parent="CameraHolder/Camera"]
+transform = Transform( 0.900478, 0, -0.434901, 0, 1, 0, 0.434901, 0, 0.900478, 0.604627, -0.146801, -0.535206 )
+
+[node name="TabletHolder" type="Position3D" parent="CameraHolder/Camera"]
+transform = Transform( -2.04766, 0, -1.43426, 0, 2.5, 0, 1.43426, 0, -2.04766, -0.249998, -1.26365, 0.240086 )
+
+[node name="Tablet" parent="CameraHolder/Camera/TabletHolder" instance=ExtResource( 2 )]
+
+[node name="PickupRay" type="RayCast" parent="CameraHolder/Camera"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0206924, -0.0278336, 0 )
+enabled = true
+cast_to = Vector3( 0, 0, -3 )
+
+[node name="PickupHolder" type="Position3D" parent="CameraHolder/Camera"]
+transform = Transform( 0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 0.5, -0.03, -0.67 )
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Crosshair" type="ColorRect" parent="UI"]
+margin_left = 640.0
+margin_top = 360.0
+margin_right = 644.0
+margin_bottom = 364.0
+
+[node name="InteractPrompt" type="Label" parent="UI"]
+visible = false
+margin_left = 589.0
+margin_top = 373.0
+margin_right = 700.0
+margin_bottom = 387.0
+text = "Press E To Pickup"
+align = 2
+valign = 1
+
+[node name="ColorRect2" type="ColorRect" parent="UI"]
+margin_left = 374.0
+margin_top = 658.0
+margin_right = 374.0
+margin_bottom = 1373.0
+color = Color( 0, 0, 0, 0.396078 )
+
+[node name="ColorRect3" type="ColorRect" parent="UI"]
+margin_left = 374.0
+margin_top = 658.0
+margin_right = 374.0
+margin_bottom = 1373.0
+color = Color( 0, 0, 0, 0.396078 )
+
+[node name="ColorRect4" type="ColorRect" parent="UI"]
+margin_left = 374.0
+margin_top = 658.0
+margin_right = 374.0
+margin_bottom = 1373.0
+color = Color( 0, 0, 0, 0.396078 )
+
+[node name="PanelContainer" type="PanelContainer" parent="UI"]
+anchor_left = -15.995
+anchor_top = -9.038
+anchor_right = -15.995
+anchor_bottom = -9.038
+margin_left = 20993.6
+margin_top = 7157.36
+margin_right = 21327.6
+margin_bottom = 7233.36
+rect_scale = Vector2( 0.719999, 0.773289 )
+
+[node name="HotbarContainer" type="HBoxContainer" parent="UI/PanelContainer"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 327.0
+margin_bottom = 69.0
+grow_horizontal = 0
+custom_constants/separation = 5
+
+[node name="Slot0" type="TextureRect" parent="UI/PanelContainer/HotbarContainer"]
+margin_right = 60.0
+margin_bottom = 62.0
+texture = ExtResource( 3 )
+stretch_mode = 6
+
+[node name="ItemIcon" type="TextureRect" parent="UI/PanelContainer/HotbarContainer/Slot0"]
+visible = false
+margin_left = 5.50006
+margin_top = 8.51813
+margin_right = 45.5001
+margin_bottom = 48.5181
+texture = ExtResource( 4 )
+expand = true
+stretch_mode = 6
+
+[node name="Slingshot" type="TextureRect" parent="UI/PanelContainer/HotbarContainer/Slot0"]
+visible = false
+margin_left = 8.27783
+margin_top = 11.1045
+margin_right = 48.2778
+margin_bottom = 51.1045
+texture = ExtResource( 5 )
+expand = true
+stretch_mode = 6
+
+[node name="Slot1" type="TextureRect" parent="UI/PanelContainer/HotbarContainer"]
+margin_left = 65.0
+margin_right = 125.0
+margin_bottom = 62.0
+texture = ExtResource( 3 )
+stretch_mode = 6
+
+[node name="ItemIcon" type="TextureRect" parent="UI/PanelContainer/HotbarContainer/Slot1"]
+visible = false
+margin_left = 7.16681
+margin_top = 8.51813
+margin_right = 47.1668
+margin_bottom = 48.5181
+texture = ExtResource( 4 )
+expand = true
+stretch_mode = 6
+
+[node name="Slingshot" type="TextureRect" parent="UI/PanelContainer/HotbarContainer/Slot1"]
+visible = false
+margin_left = 8.27783
+margin_top = 11.1045
+margin_right = 48.2778
+margin_bottom = 51.1045
+texture = ExtResource( 5 )
+expand = true
+stretch_mode = 6
+
+[node name="Slot2" type="TextureRect" parent="UI/PanelContainer/HotbarContainer"]
+margin_left = 130.0
+margin_right = 190.0
+margin_bottom = 62.0
+texture = ExtResource( 3 )
+stretch_mode = 6
+
+[node name="ItemIcon" type="TextureRect" parent="UI/PanelContainer/HotbarContainer/Slot2"]
+visible = false
+margin_left = 7.16681
+margin_top = 8.51813
+margin_right = 47.1668
+margin_bottom = 48.5181
+texture = ExtResource( 4 )
+expand = true
+stretch_mode = 6
+
+[node name="Slingshot" type="TextureRect" parent="UI/PanelContainer/HotbarContainer/Slot2"]
+visible = false
+margin_left = 8.27783
+margin_top = 11.1045
+margin_right = 48.2778
+margin_bottom = 51.1045
+texture = ExtResource( 5 )
+expand = true
+stretch_mode = 6
+
+[node name="Slot3" type="TextureRect" parent="UI/PanelContainer/HotbarContainer"]
+margin_left = 195.0
+margin_right = 255.0
+margin_bottom = 62.0
+texture = ExtResource( 3 )
+stretch_mode = 6
+
+[node name="ItemIcon" type="TextureRect" parent="UI/PanelContainer/HotbarContainer/Slot3"]
+visible = false
+margin_left = 7.16681
+margin_top = 8.51813
+margin_right = 47.1668
+margin_bottom = 48.5181
+texture = ExtResource( 4 )
+expand = true
+stretch_mode = 6
+
+[node name="Slingshot" type="TextureRect" parent="UI/PanelContainer/HotbarContainer/Slot3"]
+visible = false
+margin_left = 8.27783
+margin_top = 11.1045
+margin_right = 48.2778
+margin_bottom = 51.1045
+texture = ExtResource( 5 )
+expand = true
+stretch_mode = 6
+
+[node name="Slot4" type="TextureRect" parent="UI/PanelContainer/HotbarContainer"]
+margin_left = 260.0
+margin_right = 320.0
+margin_bottom = 62.0
+texture = ExtResource( 3 )
+stretch_mode = 6
+
+[node name="ItemIcon" type="TextureRect" parent="UI/PanelContainer/HotbarContainer/Slot4"]
+visible = false
+margin_left = 7.16681
+margin_top = 8.51813
+margin_right = 47.1668
+margin_bottom = 48.5181
+texture = ExtResource( 4 )
+expand = true
+stretch_mode = 6
+
+[node name="Slingshot" type="TextureRect" parent="UI/PanelContainer/HotbarContainer/Slot4"]
+visible = false
+margin_left = 8.27783
+margin_top = 11.1045
+margin_right = 48.2778
+margin_bottom = 51.1045
+texture = ExtResource( 5 )
+expand = true
+stretch_mode = 6

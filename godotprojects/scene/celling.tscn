@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://textures/crackedcelling.png" type="Texture" id=1]
+
+[sub_resource type="SpatialMaterial" id=1]
+albedo_texture = ExtResource( 1 )
+uv1_scale = Vector3( 2, 2, 2 )
+
+[node name="celling" type="CSGBox"]
+width = 8.0
+height = 0.1
+depth = 8.0
+material = SubResource( 1 )
